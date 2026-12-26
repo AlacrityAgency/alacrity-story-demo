@@ -2424,7 +2424,7 @@ body:has(.story) .site-header:not(.is-scrolled):not(:has([aria-expanded=true])) 
       <div class="header-actions">
         <button id="langToggle" type="button" class="icon-btn" aria-label="Switch language to Persian">FA</button>
         <button id="themeToggle" type="button" class="icon-btn" aria-label="Switch to light theme"></button>
-        <a id="headerCta" href="#contact" class="btn btn--primary header-cta-desktop">Book a demo</a>
+        <a id="headerCta" href="#contact" class="btn btn--primary header-cta-desktop" style="display:none">Book a demo</a>
         <button id="menuToggle" type="button" class="icon-btn menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -2653,59 +2653,10 @@ body:has(.story) .site-header:not(.is-scrolled):not(:has([aria-expanded=true])) 
       </div>
     </section>
 
-    <!-- BAND 7: CONTACT FORM & PLATFORM FAQ -->
+    <!-- BAND 7: PLATFORM FAQ -->
     <section id="contact" class="band">
       <div class="wrap">
-        <div class="contact-grid">
-          <div class="contact-info">
-            <h2 id="contactTitle" class="band-title"></h2>
-            <p id="contactLead" class="band-lead"></p>
-            <div>
-              <button id="openGovModalBtn" type="button" class="text-link"></button>
-            </div>
-            
-          </div>
-
-          <form id="contactForm" class="form-card" novalidate>
-            <input id="cfWebsite" type="text" name="website" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p id="contactHint" class="proof-note"></p>
-
-            <div class="form-row-2">
-              <div class="field">
-                <label id="lblName" for="cfName"></label>
-                <input id="cfName" name="name" type="text" autocomplete="name" required aria-invalid="false">
-                <span id="errName" class="field-error" role="alert"></span>
-              </div>
-              <div class="field">
-                <label id="lblEmail" for="cfEmail"></label>
-                <input id="cfEmail" name="email" type="email" dir="ltr" autocomplete="email" required aria-invalid="false">
-                <span id="errEmail" class="field-error" role="alert"></span>
-              </div>
-            </div>
-
-            <div class="form-row-2">
-              <div class="field">
-                <label id="lblCompany" for="cfCompany"></label>
-                <input id="cfCompany" name="company" type="text" autocomplete="organization">
-              </div>
-              <div class="field">
-                <label id="lblPlan" for="cfPlan"></label>
-                <select id="cfPlan" name="plan"></select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label id="lblMessage" for="cfMessage"></label>
-              <textarea id="cfMessage" name="message" required aria-invalid="false"></textarea>
-              <span id="errMessage" class="field-error" role="alert"></span>
-            </div>
-
-            <button id="contactSubmitBtn" type="submit" class="btn btn--primary"></button>
-            <div id="contactStatus" class="form-status" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-
-        <div class="faq-wrap">
+        <div class="faq-wrap" style="margin-top:0">
           <h2 id="faqTitle" class="band-title"></h2>
           <div id="faqList" class="faq-list"></div>
         </div>
@@ -4079,35 +4030,6 @@ window.ALACRITY_AAAS = {
 
   function renderContactAndFaq() {
     const c = dict().contact;
-    $('contactTitle').textContent = c.title;
-    $('contactLead').textContent = c.lead;
-    $('openGovModalBtn').textContent = c.govBtn;
-    $('contactHint').textContent = location.protocol === 'file:'
-      ? (STATE.lang === 'fa' ? 'در پیش‌نمایش آفلاین، دکمهٔ ارسال برنامهٔ ایمیل شما را باز می‌کند.' : 'In this offline preview, the button opens a draft in your email app.')
-      : c.hint;
-
-    $('lblName').textContent = c.labels.name;
-    $('lblEmail').textContent = c.labels.email;
-    $('lblCompany').textContent = c.labels.company;
-    $('lblPlan').textContent = c.labels.plan;
-    $('lblMessage').textContent = c.labels.message;
-
-    const prevPlan = $('cfPlan').value;
-    $('cfPlan').innerHTML = c.planOptions.map((opt) => {
-      const val = typeof opt === 'string' ? opt : opt.value;
-      const lbl = typeof opt === 'string' ? opt : opt.label;
-      return `<option value="${esc(val)}">${esc(lbl)}</option>`;
-    }).join('');
-    const validVals = c.planOptions.map((opt) => (typeof opt === 'string' ? opt : opt.value));
-    $('cfPlan').options[validVals.length - 1].defaultSelected = true;
-    $('cfPlan').value = validVals.includes(prevPlan) ? prevPlan : validVals.at(-1);
-
-    $('cfName').placeholder = c.placeholders.name;
-    $('cfEmail').placeholder = c.placeholders.email;
-    $('cfCompany').placeholder = c.placeholders.company;
-    $('cfMessage').placeholder = c.placeholders.message;
-    $('contactSubmitBtn').textContent = c.submit;
-
     $('faqTitle').textContent = c.faqTitle;
     $('faqList').innerHTML = c.faqs.map((item, idx) => `
       <details class="faq-item"${idx === 0 ? ' open' : ''}>
@@ -4383,7 +4305,7 @@ window.ALACRITY_AAAS = {
       trapModalTab(e);
     });
 
-    $('contactForm').addEventListener('submit', handleContactSubmit);
+    if ($('contactForm')) $('contactForm').addEventListener('submit', handleContactSubmit);
   }
 
   readInitialPrefs();
